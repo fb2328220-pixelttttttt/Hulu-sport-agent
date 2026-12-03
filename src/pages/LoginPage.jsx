@@ -1,9 +1,8 @@
 import { useState } from 'react'
 
 const VALID_USERNAME = 'AGT-5754'
-const VALID_PASSWORD = '84dh17oq'
 
-export default function LoginPage({ onLogin }) {
+export default function LoginPage({ onLogin, currentPassword }) {
   const [form, setForm] = useState({ username: '', password: '' })
   const [error, setError] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -20,7 +19,7 @@ export default function LoginPage({ onLogin }) {
       setError('Please enter both username and password.')
       return
     }
-    if (typedUsername !== VALID_USERNAME || typedPassword !== VALID_PASSWORD) {
+    if (typedUsername !== VALID_USERNAME || typedPassword !== currentPassword) {
       setError('Invalid username or password.')
       return
     }
@@ -240,7 +239,7 @@ export default function LoginPage({ onLogin }) {
       </div>
 
       <p style={{ marginTop: 24, color: '#bbb', fontSize: 12, paddingBottom: 24 }}>
-        © 2024 Hulusport Sport Betting
+        © 2026 Hulusport Sport Betting
       </p>
     </div>
   )

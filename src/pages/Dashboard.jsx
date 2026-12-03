@@ -3,7 +3,7 @@ export default function Dashboard({ user }) {
     { label: 'Total Balance',   value: 'ETB 0.00', icon: '💰', color: '#e8f5e9' },
     { label: 'Total Deposits',  value: 'ETB 0.00', icon: '📥', color: '#e3f2fd' },
     { label: 'Total Withdrawn', value: 'ETB 0.00', icon: '📤', color: '#fff3e0' },
-    { label: 'Active Clients',  value: '0',        icon: '👥', color: '#f3e5f5' },
+    { label: 'Total Commission', value: 'ETB 0.00', icon: '💎', color: '#f3e5f5' },
   ]
 
   return (

@@ -9,6 +9,8 @@ import BottomNav from './components/BottomNav'
 export default function App() {
   const [user, setUser] = useState(null)
   const [activeTab, setActiveTab] = useState('dashboard')
+  const [selectedPayments, setSelectedPayments] = useState([])
+  const [currentPassword, setCurrentPassword] = useState('84dh17oq')
 
   const handleLogin = (userData) => {
     setUser(userData)
@@ -18,18 +20,23 @@ export default function App() {
   const handleLogout = () => {
     setUser(null)
     setActiveTab('dashboard')
+    setSelectedPayments([])
+  }
+
+  const handlePasswordChange = (newPassword) => {
+    setCurrentPassword(newPassword)
   }
 
   if (!user) {
-    return <LoginPage onLogin={handleLogin} />
+    return <LoginPage onLogin={handleLogin} currentPassword={currentPassword} />
   }
 
   const renderPage = () => {
     switch (activeTab) {
       case 'dashboard':  return <Dashboard user={user} />
-      case 'deposit':    return <Deposit user={user} />
+      case 'deposit':    return <Deposit user={user} selectedPayments={selectedPayments} setSelectedPayments={setSelectedPayments} />
       case 'withdrawal': return <Withdrawal />
-      case 'profile':    return <Profile user={user} onLogout={handleLogout} />
+      case 'profile':    return <Profile user={user} onLogout={handleLogout} currentPassword={currentPassword} onPasswordChange={handlePasswordChange} />
       default:           return <Dashboard user={user} />
     }
   }
